@@ -1,0 +1,356 @@
+/* Souq Aarsal Core — Cart drawer, mini cart, quick view */
+
+/* Mini cart */
+.souq-mini-cart-toggle {
+	position: relative;
+	background: var(--souq-bg, #f8fafc);
+	border: 1px solid var(--souq-border, #e2e8f0);
+	border-radius: 999px;
+	padding: 0.6rem 0.85rem;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	color: var(--souq-text, #0f172a);
+}
+
+.souq-mini-cart-count {
+	position: absolute;
+	top: -4px;
+	inset-inline-end: -4px;
+	background: var(--souq-primary, #0d9488);
+	color: #fff;
+	font-size: 0.7rem;
+	font-weight: 700;
+	min-width: 18px;
+	height: 18px;
+	border-radius: 999px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 0 4px;
+}
+
+.souq-mini-cart-count:empty,
+.souq-mini-cart-toggle[data-count="0"] .souq-mini-cart-count {
+	display: none;
+}
+
+/* Cart drawer */
+.souq-cart-drawer {
+	position: fixed;
+	inset: 0;
+	z-index: 9999;
+	pointer-events: none;
+	visibility: hidden;
+}
+
+.souq-cart-drawer.is-open {
+	pointer-events: auto;
+	visibility: visible;
+}
+
+.souq-cart-drawer__overlay {
+	position: absolute;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.5);
+	opacity: 0;
+	transition: opacity 0.3s;
+}
+
+.souq-cart-drawer.is-open .souq-cart-drawer__overlay {
+	opacity: 1;
+}
+
+.souq-cart-drawer__panel {
+	position: absolute;
+	top: 0;
+	inset-inline-end: 0;
+	width: min(100%, 420px);
+	height: 100%;
+	background: #fff;
+	display: flex;
+	flex-direction: column;
+	transform: translateX(100%);
+	transition: transform 0.3s ease;
+	box-shadow: -4px 0 24px rgba(0,0,0,0.1);
+}
+
+body.souq-rtl .souq-cart-drawer__panel {
+	transform: translateX(-100%);
+	box-shadow: 4px 0 24px rgba(0,0,0,0.1);
+}
+
+.souq-cart-drawer.is-open .souq-cart-drawer__panel {
+	transform: translateX(0);
+}
+
+.souq-cart-drawer__header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 1.25rem;
+	border-bottom: 1px solid var(--souq-border, #e2e8f0);
+}
+
+.souq-cart-drawer__header h2 {
+	margin: 0;
+	font-size: 1.15rem;
+}
+
+.souq-cart-drawer__close {
+	background: none;
+	border: none;
+	font-size: 1.75rem;
+	cursor: pointer;
+	line-height: 1;
+	color: var(--souq-muted, #64748b);
+	padding: 0.25rem;
+}
+
+.souq-cart-drawer__body {
+	flex: 1;
+	overflow-y: auto;
+	padding: 1rem;
+}
+
+.souq-cart-drawer__footer {
+	padding: 1.25rem;
+	border-top: 1px solid var(--souq-border, #e2e8f0);
+	background: var(--souq-bg, #f8fafc);
+}
+
+.souq-cart-drawer__subtotal {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 1rem;
+	font-size: 1.05rem;
+}
+
+.souq-cart-drawer__actions {
+	display: flex;
+	gap: 0.75rem;
+}
+.souq-cart-drawer__actions .btn { flex: 1; text-align: center; }
+
+.souq-cart-empty {
+	text-align: center;
+	color: var(--souq-muted, #64748b);
+	padding: 2rem 1rem;
+}
+
+.souq-cart-items {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.souq-cart-item {
+	display: flex;
+	gap: 0.75rem;
+	padding: 1rem 0;
+	border-bottom: 1px solid var(--souq-border, #e2e8f0);
+	position: relative;
+}
+
+.souq-cart-item__image {
+	width: 72px;
+	flex-shrink: 0;
+	border-radius: 8px;
+	overflow: hidden;
+	background: var(--souq-bg, #f8fafc);
+}
+
+.souq-cart-item__image img {
+	width: 72px;
+	height: 72px;
+	object-fit: cover;
+}
+
+.souq-cart-item__details { flex: 1; min-width: 0; }
+
+.souq-cart-item__name {
+	font-weight: 600;
+	font-size: 0.9rem;
+	color: var(--souq-text, #0f172a);
+	display: block;
+	margin-bottom: 0.25rem;
+}
+
+.souq-cart-item__price {
+	font-size: 0.85rem;
+	color: var(--souq-primary, #0d9488);
+	font-weight: 600;
+	margin-bottom: 0.5rem;
+}
+
+.souq-cart-item__remove {
+	position: absolute;
+	top: 0.75rem;
+	inset-inline-end: 0;
+	background: none;
+	border: none;
+	font-size: 1.25rem;
+	color: var(--souq-muted, #64748b);
+	cursor: pointer;
+	line-height: 1;
+}
+
+/* Quick view */
+.souq-quick-view {
+	position: fixed;
+	inset: 0;
+	z-index: 10000;
+	pointer-events: none;
+	visibility: hidden;
+}
+
+.souq-quick-view.is-open {
+	pointer-events: auto;
+	visibility: visible;
+}
+
+.souq-quick-view__overlay {
+	position: absolute;
+	inset: 0;
+	background: rgba(15, 23, 42, 0.6);
+	opacity: 0;
+	transition: opacity 0.3s;
+}
+
+.souq-quick-view.is-open .souq-quick-view__overlay {
+	opacity: 1;
+}
+
+.souq-quick-view__dialog {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%) scale(0.95);
+	width: min(92%, 720px);
+	max-height: 90vh;
+	background: #fff;
+	border-radius: 12px;
+	overflow: hidden;
+	opacity: 0;
+	transition: all 0.3s;
+	display: flex;
+	flex-direction: column;
+}
+
+.souq-quick-view.is-open .souq-quick-view__dialog {
+	opacity: 1;
+	transform: translate(-50%, -50%) scale(1);
+}
+
+.souq-quick-view__close {
+	position: absolute;
+	top: 0.75rem;
+	inset-inline-end: 0.75rem;
+	z-index: 2;
+	background: #fff;
+	border: 1px solid var(--souq-border, #e2e8f0);
+	width: 36px;
+	height: 36px;
+	border-radius: 999px;
+	font-size: 1.25rem;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.souq-quick-view__content {
+	padding: 1.5rem;
+	overflow-y: auto;
+}
+
+.souq-quick-view__product {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 1.5rem;
+}
+
+.souq-quick-view__image img {
+	width: 100%;
+	border-radius: 8px;
+}
+
+.souq-quick-view__info h3 {
+	margin: 0 0 0.75rem;
+	font-size: 1.25rem;
+}
+
+.souq-quick-view__price {
+	font-size: 1.15rem;
+	font-weight: 700;
+	color: var(--souq-primary, #0d9488);
+	margin-bottom: 0.75rem;
+}
+
+.souq-quick-view__desc {
+	color: var(--souq-muted, #64748b);
+	font-size: 0.9rem;
+	margin-bottom: 1rem;
+}
+
+.souq-quick-view__actions {
+	display: flex;
+	gap: 0.75rem;
+	align-items: center;
+	flex-wrap: wrap;
+	margin-bottom: 1rem;
+}
+
+.souq-quick-view__link {
+	font-weight: 600;
+	font-size: 0.9rem;
+}
+
+.souq-quick-view__loading {
+	text-align: center;
+	padding: 2rem;
+	color: var(--souq-muted, #64748b);
+}
+
+/* Toast notification */
+.souq-toast {
+	position: fixed;
+	bottom: 1.5rem;
+	inset-inline-start: 50%;
+	transform: translateX(-50%) translateY(100px);
+	background: #0f172a;
+	color: #fff;
+	padding: 0.85rem 1.5rem;
+	border-radius: 999px;
+	font-size: 0.9rem;
+	font-weight: 500;
+	z-index: 10001;
+	opacity: 0;
+	transition: all 0.3s;
+	pointer-events: none;
+}
+
+body.souq-rtl .souq-toast {
+	transform: translateX(50%) translateY(100px);
+}
+
+.souq-toast.is-visible {
+	opacity: 1;
+	transform: translateX(-50%) translateY(0);
+}
+
+body.souq-rtl .souq-toast.is-visible {
+	transform: translateX(50%) translateY(0);
+}
+
+.souq-ajax-add-to-cart.is-loading {
+	opacity: 0.7;
+	pointer-events: none;
+}
+
+@media (max-width: 600px) {
+	.souq-quick-view__product {
+		grid-template-columns: 1fr;
+	}
+}

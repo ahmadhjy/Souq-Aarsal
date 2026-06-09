@@ -1,0 +1,35 @@
+/* Souq Aarsal — RTL overrides */
+
+body.souq-rtl {
+	direction: rtl;
+	text-align: right;
+}
+
+body.souq-ltr {
+	direction: ltr;
+	text-align: left;
+}
+
+body.souq-rtl .souq-search-field {
+	text-align: right;
+}
+
+body.souq-rtl .primary-menu,
+body.souq-rtl .souq-hero__actions,
+body.souq-rtl .souq-shop-toolbar,
+body.souq-rtl .souq-product-card__actions,
+body.souq-rtl .souq-cart-drawer__header,
+body.souq-rtl .souq-cart-drawer__subtotal,
+body.souq-rtl .souq-cart-item {
+	direction: rtl;
+}
+
+body.souq-ltr .souq-search-field {
+	text-align: left;
+}
+
+/* WooCommerce RTL price alignment */
+body.souq-rtl .woocommerce-Price-amount {
+	direction: ltr;
+	display: inline-block;
+}
